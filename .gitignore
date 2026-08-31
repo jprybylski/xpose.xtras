@@ -19,3 +19,5 @@ renv
 CLAUDE.md
 .claude
 dev-notes
+.agents
+AGENTS.md
