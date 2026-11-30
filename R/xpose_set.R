@@ -1067,13 +1067,15 @@ reshape_set <- function(x) {
     # Get list of only the named top-level element
     purrr::map(x, ~.x[[tl_name]]) %>%
       # for single-element elements, unlist (except for special columns)
-      `if`(
-        all(purrr::map_dbl(., length)==1) &&
-          # xpdb is always a list, and parent should be assumed to have multiple elements
-          !tl_name %in% c("xpdb", "parent"),
-        unlist(., recursive = FALSE, use.names = FALSE),
-        .
-      ) %>%
+      {
+        `if`(
+          all(purrr::map_dbl(., length)==1) &&
+            # xpdb is always a list, and parent should be assumed to have multiple elements
+            !tl_name %in% c("xpdb", "parent"),
+          unlist(., recursive = FALSE, use.names = FALSE),
+          .
+        )
+      } %>%
       # Transform to tibble column
       dplyr::tibble() %>%
       dplyr::rename(!!tl_name := `.`)
