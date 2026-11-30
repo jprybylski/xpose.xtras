@@ -82,32 +82,8 @@ fit.TOS <- nlmixr2(pk.turnover.emax3, warfarin, "focei", control=list(print=0),
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> calculating covariance matrix
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:30 
+#> [====|====|====|====|====|====|====|====|====|====] 0:05:08 
 #> done
 ```
 
@@ -124,8 +100,8 @@ xpose.nlmixr2::xpose_data_nlmixr2(fit.TOS) %>%
 #> ── ~ xp_xtras object 
 #> Model description: not implemented
 #> fit.TOS overview: 
-#>  - Software: nlmixr2 7.0.2 
-#>  - Attached files (memory usage 586.3 Kb): 
+#>  - Software: nlmixr2 7.2.1 
+#>  - Attached files (memory usage 712 Kb): 
 #>    + obs tabs: $prob no.1: nlmixr2 
 #>    + sim tabs: <none> 
 #>    + output files: obj 
@@ -148,8 +124,8 @@ xpose.nlmixr2::xpose_data_nlmixr2(fit.TOS) %>%
 #> ── ~ xp_xtras object 
 #> Model description: not implemented
 #> fit.TOS overview: 
-#>  - Software: nlmixr2 7.0.2 
-#>  - Attached files (memory usage 758.2 Kb): 
+#>  - Software: nlmixr2 7.2.1 
+#>  - Attached files (memory usage 883.9 Kb): 
 #>    + obs tabs: $prob no.1: nlmixr2 
 #>    + sim tabs: <none> 
 #>    + output files: obj 
@@ -173,7 +149,7 @@ xpose.nlmixr2::xpose_data_nlmixr2(fit.TOS) %>%
   backfill_nlmixr2_props() %>%
   {print(get_prop(., "condn")); .} %>%
   get_prop("nsig")
-#> [1] "553.36819447931"
+#> [1] "6127693.62816348"
 #> [1] "3"
 ```
 
@@ -208,28 +184,28 @@ xpose.nlmixr2::xpose_data_nlmixr2(fit.TOS) %>%
   # Remove some columns for readability
   dplyr::select(-c(fixed,diagonal,label))
 #> # A tibble: 20 × 9
-#>    type  name         value        se       rse     m     n      cv     shk
-#>    <chr> <chr>      <num:3>   <num:3>   <num:3> <int> <int> <num:3> <num:3>
-#>  1 the   tktr        0.0229  0.000279  0.0122       1    NA    NA      NA  
-#>  2 the   tka         0.0236  0.000602  0.0255       2    NA    NA      NA  
-#>  3 the   tcl        -2.24    0.000956  0.000426     3    NA    NA      NA  
-#>  4 the   tv          2.22    0.000991  0.000446     4    NA    NA      NA  
-#>  5 the   prop.err    0.123   0.000495  0.00401      5    NA    NA      NA  
-#>  6 the   pkadd.err   0.168   0.000582  0.00346      6    NA    NA      NA  
-#>  7 the   temax       1.98    0.00176   0.000889     7    NA    NA      NA  
-#>  8 the   tec50      -0.676   0.000387  0.000572     8    NA    NA      NA  
-#>  9 the   tkout      -2.79    0.00108   0.000388     9    NA    NA      NA  
-#> 10 the   te0         4.57    0.00204   0.000447    10    NA    NA      NA  
-#> 11 the   pdadd.err   6.09    0.00159   0.000262    11    NA    NA      NA  
-#> 12 ome   eta.ktr     0.946  NA        NA            1     1   120.     60  
-#> 13 ome   eta.ka      0.949  NA        NA            2     2   121.     59.3
-#> 14 ome   eta.cl      0.562  NA        NA            3     3    60.9    50.1
-#> 15 ome   eta.v       0.481  NA        NA            4     4    51.1    49.6
-#> 16 ome   eta.emax    0.603  NA        NA            5     5    66.2    58.8
-#> 17 ome   eta.ec50    0.631  NA        NA            6     6    69.9    25.8
-#> 18 ome   eta.kout    0.513  NA        NA            7     7    54.9    62.7
-#> 19 ome   eta.e0      0.385  NA        NA            8     8    39.9    81.6
-#> 20 sig   sigma(1,1)  1      NA        NA            1     1    NA     -95.5
+#>    type  name         value       se      rse     m     n      cv     shk
+#>    <chr> <chr>      <num:3>  <num:3>  <num:3> <int> <int> <num:3> <num:3>
+#>  1 the   tktr        0.272   0.257    0.947       1    NA   NA       NA  
+#>  2 the   tka         0.0343  0.00330  0.0962      2    NA   NA       NA  
+#>  3 the   tcl        -2.03    0.0502   0.0247      3    NA   NA       NA  
+#>  4 the   tv          2.05    0.0463   0.0226      4    NA   NA       NA  
+#>  5 the   prop.err    0.110   0.0165   0.149       5    NA   NA       NA  
+#>  6 the   pkadd.err   0.418   0.0596   0.143       6    NA   NA       NA  
+#>  7 the   temax       8.64    0.483    0.0559      7    NA   NA       NA  
+#>  8 the   tec50       0.183   0.0895   0.489       8    NA   NA       NA  
+#>  9 the   tkout      -2.95    0.0263   0.00892     9    NA   NA       NA  
+#> 10 the   te0         4.57    0.0120   0.00263    10    NA   NA       NA  
+#> 11 the   pdadd.err   3.63    0.360    0.0993     11    NA   NA       NA  
+#> 12 ome   eta.ktr     0.831  NA       NA           1     1   99.7     54.5
+#> 13 ome   eta.ka      0.764  NA       NA           2     2   89.0     38.4
+#> 14 ome   eta.cl      0.247  NA       NA           3     3   25.1   -474. 
+#> 15 ome   eta.v       0.230  NA       NA           4     4   23.3   -735. 
+#> 16 ome   eta.emax    0.639  NA       NA           5     5   71.0     60.9
+#> 17 ome   eta.ec50    0.411  NA       NA           6     6   42.8   -102. 
+#> 18 ome   eta.kout    0.100  NA       NA           7     7   10.1    -29.5
+#> 19 ome   eta.e0      0.0707 NA       NA           8     8    7.08     1.8
+#> 20 sig   sigma(1,1)  1      NA       NA           1     1   NA      -71
 ```
 
 To build on this, because `nlmixr2` coerces users to use mu-referencing
@@ -255,26 +231,26 @@ xpose.nlmixr2::xpose_data_nlmixr2(fit.TOS) %>%
 #> # A tibble: 20 × 9
 #>    type  name         value        se       rse     m     n      cv     shk
 #>    <chr> <chr>      <num:3>   <num:3>   <num:3> <int> <int> <num:3> <num:3>
-#>  1 the   tktr        0.0229  0.000279  0.0122       1    NA   NA       NA  
-#>  2 the   tka         0.0236  0.000602  0.0255       2    NA   NA       NA  
-#>  3 the   tcl        -2.24    0.000956  0.000426     3    NA   NA       NA  
-#>  4 the   tv          2.22    0.000991  0.000446     4    NA   NA       NA  
-#>  5 the   prop.err    0.123   0.000495  0.00401      5    NA   NA       NA  
-#>  6 the   pkadd.err   0.168   0.000582  0.00346      6    NA   NA       NA  
-#>  7 the   temax       0.879   0.000187  0.000213     7    NA   NA       NA  
-#>  8 the   tec50      -0.676   0.000387  0.000572     8    NA   NA       NA  
-#>  9 the   tkout      -2.79    0.00108   0.000388     9    NA   NA       NA  
-#> 10 the   te0         4.57    0.00204   0.000447    10    NA   NA       NA  
-#> 11 the   pdadd.err   6.09    0.00159   0.000262    11    NA   NA       NA  
-#> 12 ome   eta.ktr     0.946  NA        NA            1     1  120.      60  
-#> 13 ome   eta.ka      0.949  NA        NA            2     2  121.      59.3
-#> 14 ome   eta.cl      0.562  NA        NA            3     3   60.9     50.1
-#> 15 ome   eta.v       0.481  NA        NA            4     4   51.1     49.6
-#> 16 ome   eta.emax    0.603  NA        NA            5     5    8.16    58.8
-#> 17 ome   eta.ec50    0.631  NA        NA            6     6   69.9     25.8
-#> 18 ome   eta.kout    0.513  NA        NA            7     7   54.9     62.7
-#> 19 ome   eta.e0      0.385  NA        NA            8     8   39.9     81.6
-#> 20 sig   sigma(1,1)  1      NA        NA            1     1   NA      -95.5
+#>  1 the   tktr        0.272   0.257     0.947        1    NA NA         NA  
+#>  2 the   tka         0.0343  0.00330   0.0962       2    NA NA         NA  
+#>  3 the   tcl        -2.03    0.0502    0.0247       3    NA NA         NA  
+#>  4 the   tv          2.05    0.0463    0.0226       4    NA NA         NA  
+#>  5 the   prop.err    0.110   0.0165    0.149        5    NA NA         NA  
+#>  6 the   pkadd.err   0.418   0.0596    0.143        6    NA NA         NA  
+#>  7 the   temax       1.000   0.000101  0.000101     7    NA NA         NA  
+#>  8 the   tec50       0.183   0.0895    0.489        8    NA NA         NA  
+#>  9 the   tkout      -2.95    0.0263    0.00892      9    NA NA         NA  
+#> 10 the   te0         4.57    0.0120    0.00263     10    NA NA         NA  
+#> 11 the   pdadd.err   3.63    0.360     0.0993      11    NA NA         NA  
+#> 12 ome   eta.ktr     0.831  NA        NA            1     1 99.7       54.5
+#> 13 ome   eta.ka      0.764  NA        NA            2     2 89.0       38.4
+#> 14 ome   eta.cl      0.247  NA        NA            3     3 25.1     -474. 
+#> 15 ome   eta.v       0.230  NA        NA            4     4 23.3     -735. 
+#> 16 ome   eta.emax    0.639  NA        NA            5     5  0.0153    60.9
+#> 17 ome   eta.ec50    0.411  NA        NA            6     6 42.8     -102. 
+#> 18 ome   eta.kout    0.100  NA        NA            7     7 10.1      -29.5
+#> 19 ome   eta.e0      0.0707 NA        NA            8     8  7.08       1.8
+#> 20 sig   sigma(1,1)  1      NA        NA            1     1 NA        -71
 #> # Parameter table includes the following associations: tktr~log(eta.ktr),
 #> tka~log(eta.ka), tcl~log(eta.cl), tv~log(eta.v), temax~logit(eta.emax),
 #> tec50~log(eta.ec50), tkout~log(eta.kout), and te0~log(eta.e0)
@@ -391,32 +367,8 @@ fit.TOS.kaktr <- fit.TOS %>%
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> calculating covariance matrix
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:29 
+#> [====|====|====|====|====|====|====|====|====|====] 0:01:27 
 #> done
 
 fit.TOS.emax1 <- fit.TOS %>%
@@ -431,32 +383,8 @@ fit.TOS.emax1 <- fit.TOS %>%
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> calculating covariance matrix
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:31 
+#> [====|====|====|====|====|====|====|====|====|====] 0:02:59 
 #> done
 
 fit.TOS.simple <- fit.TOS %>%
@@ -472,27 +400,8 @@ fit.TOS.simple <- fit.TOS %>%
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> calculating covariance matrix
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:18 
+#> [====|====|====|====|====|====|====|====|====|====] 0:01:06 
 #> done
 ```
 
@@ -561,8 +470,8 @@ warfarin_set$warf_simple
 #> ── ~ xp_xtras object 
 #> Model description: not implemented
 #> fit.TOS.simple overview: 
-#>  - Software: nlmixr2 7.0.2 
-#>  - Attached files (memory usage 765.9 Kb): 
+#>  - Software: nlmixr2 7.2.1 
+#>  - Attached files (memory usage 717.1 Kb): 
 #>    + obs tabs: $prob no.1 (modified): na, nlmixr2 
 #>    + sim tabs: <none> 
 #>    + output files: fit.TOS.simple 
@@ -581,22 +490,22 @@ warfarin_set %>%
 #> # A tibble: 4 × 4
 #>   xpdb         label            ..ofv ..condn
 #>   <named list> <chr>            <dbl>   <dbl>
-#> 1 <xp_xtras>   nlmixr2_warfarin 2071.    553.
-#> 2 <xp_xtras>   warf_ka          1328. 647728.
-#> 3 <xp_xtras>   warf_emax        1333.   2051.
-#> 4 <xp_xtras>   warf_simple      1328.   1829.
+#> 1 <xp_xtras>   nlmixr2_warfarin 1636. 6.13e 6
+#> 2 <xp_xtras>   warf_ka          1326. 1.82e12
+#> 3 <xp_xtras>   warf_emax        1326. 1.06e 9
+#> 4 <xp_xtras>   warf_simple      1327. 5.34e 4
 
 warfarin_set %>%
   dofv_vs_id(nlmixr2_warfarin, warf_simple, .inorder = TRUE, df=1)
 #> Warning: Removed 32 rows containing missing values or values outside the scale range
 #> (`geom_hline()`).
-#> Warning: Removed 27 rows containing missing values or values outside the scale range
+#> Warning: Removed 10 rows containing missing values or values outside the scale range
+#> (`geom_point()`).
+#> Warning: Removed 20 rows containing missing values or values outside the scale range
 #> (`geom_point()`).
 #> Warning: Removed 2 rows containing missing values or values outside the scale range
-#> (`geom_point()`).
-#> Warning: Removed 6 rows containing missing values or values outside the scale range
 #> (`geom_text()`).
-#> Warning: Removed 1 row containing missing values or values outside the scale range
+#> Warning: Removed 4 rows containing missing values or values outside the scale range
 #> (`geom_text()`).
 ```
 
@@ -653,23 +562,10 @@ nlmixr2_m3 <- nlmixr_example("nlmixr2_m3")
 #> → calculate ∂(R²)/∂(η)
 #> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> → finding duplicate expressions in inner model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> → optimizing duplicate expressions in inner model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00 
-#> 
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> → finding duplicate expressions in EBE model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> → optimizing duplicate expressions in EBE model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> → compiling inner model...
 #> ✔ done
 #> → finding duplicate expressions in FD model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
-#> → optimizing duplicate expressions in FD model...
-#> [====|====|====|====|====|====|====|====|====|====] 0:00:00
 #> → compiling EBE model...
 #> ✔ done
 #> → compiling events FD model...
@@ -704,12 +600,12 @@ derive_prm(nlmixr2_m3) %>%
   dplyr::select(ID,KA,CL,VSS:(dplyr::last_col())) %>%
   head()
 #>   ID        KA       CL      VSS  T12ALPHA      ALPHA          A FRACA
-#> 1  1 1.7302186 1.721621 29.02434 11.685577 0.05931647 0.03445385     1
-#> 2 10 0.7760224 1.873504 27.00201  9.990035 0.06938386 0.03703428     1
-#> 3 11 3.2091215 3.799997 35.61661  6.496728 0.10669173 0.02807679     1
-#> 4 12 0.9613508 2.416631 26.26226  7.532639 0.09201917 0.03807745     1
-#> 5  2 1.8915522 3.265369 31.51152  6.689021 0.10362461 0.03173443     1
-#> 6  3 2.2150227 2.936936 32.90556  7.766050 0.08925350 0.03039000     1
+#> 1  1 1.7317204 1.719114 29.03959 11.708770 0.05919898 0.03443574     1
+#> 2 10 0.7784154 1.869176 27.05375 10.032354 0.06909118 0.03696345     1
+#> 3 11 3.1947166 3.803961 35.53005  6.474187 0.10706320 0.02814519     1
+#> 4 12 0.9645128 2.411555 26.32139  7.565493 0.09161957 0.03799191     1
+#> 5  2 1.8895721 3.264945 31.49055  6.685437 0.10368016 0.03175556     1
+#> 6  3 2.2100153 2.937546 32.86641  7.755201 0.08937837 0.03042620     1
 
 
 # If param has no vars, .prm should be set
@@ -778,13 +674,13 @@ derive_prm(nlmixr2_m3) %>%
 ``` r
 
 sessionInfo()
-#> R version 4.6.1 (2026-06-24)
+#> R version 4.6.2 (2026-10-29)
 #> Platform: x86_64-pc-linux-gnu
-#> Running under: Ubuntu 24.04.4 LTS
+#> Running under: Ubuntu 26.04.1 LTS
 #> 
 #> Matrix products: default
 #> BLAS:   /usr/lib/x86_64-linux-gnu/openblas-pthread/libblas.so.3 
-#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.26.so;  LAPACK version 3.12.0
+#> LAPACK: /usr/lib/x86_64-linux-gnu/openblas-pthread/libopenblasp-r0.3.32.so;  LAPACK version 3.12.0
 #> 
 #> locale:
 #>  [1] LC_CTYPE=C.UTF-8       LC_NUMERIC=C           LC_TIME=C.UTF-8       
@@ -799,31 +695,39 @@ sessionInfo()
 #> [1] stats     graphics  grDevices utils     datasets  methods   base     
 #> 
 #> other attached packages:
-#>  [1] xpose.xtras_0.2.2   xpose.nlmixr2_0.4.2 xpose_0.4.23       
-#>  [4] ggplot2_4.0.3       rxode2_5.1.6        nlmixr2plot_5.1.0  
-#>  [7] nlmixr2extra_5.2.0  nlmixr2est_7.0.2    nlmixr2save_0.2.0  
-#> [10] nlmixr2data_2.0.10  lotri_1.0.4         nlmixr2_7.0.1      
+#>  [1] xpose.xtras_0.2.3   xpose.nlmixr2_0.4.2 xpose_0.4.23       
+#>  [4] ggplot2_4.0.4       rxode2_5.1.8        nlmixr2plot_5.2.1  
+#>  [7] nlmixr2extra_5.2.1  nlmixr2est_7.2.1    nlmixr2save_0.2.1  
+#> [10] nlmixr2data_2.0.10  lotri_1.0.5         nlmixr2_7.0.1      
 #> 
 #> loaded via a namespace (and not attached):
-#>  [1] gtable_0.3.6       n1qn1_6.0.1-14     xfun_0.60          bslib_0.12.0      
-#>  [5] htmlwidgets_1.6.4  GGally_2.4.0       lattice_0.22-9     tzdb_0.5.0        
-#>  [9] vctrs_0.7.3        tools_4.6.1        generics_0.1.4     tibble_3.3.1      
-#> [13] symengine_0.2.13   pkgconfig_2.0.3    Matrix_1.7-5       data.table_1.18.4 
-#> [17] checkmate_2.3.4    RColorBrewer_1.1-3 S7_0.2.2           desc_1.4.3        
-#> [21] RcppParallel_6.2.0 lifecycle_1.0.5    compiler_4.6.1     farver_2.1.2      
-#> [25] stringr_1.6.0      textshaping_1.0.5  ggforce_0.5.0      htmltools_0.5.9   
-#> [29] sys_3.4.3          vpc_1.2.4          sass_0.4.10        yaml_2.3.12       
-#> [33] crayon_1.5.3       pillar_1.11.1      pkgdown_2.2.1      jquerylib_0.1.4   
-#> [37] tidyr_1.3.2        MASS_7.3-65        cachem_1.1.0       nlme_3.1-169      
-#> [41] pmxcv_0.0.2        ggstats_0.13.0     tidyselect_1.2.1   digest_0.6.39     
-#> [45] stringi_1.8.9      dplyr_1.2.1        purrr_1.2.2        forcats_1.0.1     
-#> [49] labeling_0.4.3     splines_4.6.1      polyclip_1.10-7    fastmap_1.2.0     
-#> [53] grid_4.6.1         cli_3.6.6          dparser_1.3.1-13   magrittr_2.0.5    
-#> [57] utf8_1.2.6         readr_2.2.0        withr_3.0.3        scales_1.4.0      
-#> [61] backports_1.5.1    rmarkdown_2.31     otel_0.2.0         hms_1.1.4         
-#> [65] clisymbols_1.2.0   ragg_1.5.2         memoise_2.0.1      evaluate_1.0.5    
-#> [69] knitr_1.51         mgcv_1.9-4         PreciseSums_0.7    rlang_1.3.0       
-#> [73] Rcpp_1.1.2         glue_1.8.1         tweenr_2.0.3       lbfgsb3c_2024-3.5 
-#> [77] rstudioapi_0.19.0  jsonlite_2.0.0     R6_2.6.1           systemfonts_1.3.2 
-#> [81] fs_2.1.0
+#>  [1] tidyselect_1.2.1    dplyr_1.2.1         farver_2.1.2       
+#>  [4] S7_1.0.0            fastmap_1.2.0       GGally_2.5.0       
+#>  [7] tweenr_2.0.3        rex_1.2.2           digest_0.6.39      
+#> [10] lifecycle_1.0.5     magrittr_2.0.5      dparser_1.3.1-14   
+#> [13] compiler_4.6.2      rlang_1.3.0         sass_0.5.0         
+#> [16] tools_4.6.2         utf8_1.2.6          yaml_2.3.12        
+#> [19] data.table_1.18.6.1 symengine_0.2.14    knitr_1.52         
+#> [22] lbfgsb3c_2026-3.5   labeling_0.4.3      htmlwidgets_1.6.4  
+#> [25] pmxcv_0.0.2         RColorBrewer_1.1-3  withr_3.0.3        
+#> [28] purrr_1.2.2         sys_3.4.3           desc_1.4.3         
+#> [31] grid_4.6.2          polyclip_1.10-7     scales_1.4.0       
+#> [34] MASS_7.3-66         RcppTrust_0.2.1     cli_3.6.6          
+#> [37] rmarkdown_2.32      crayon_1.5.3        ragg_1.5.2         
+#> [40] generics_0.1.4      otel_0.3.0          rstudioapi_0.19.0  
+#> [43] tzdb_0.5.0          minqa_1.2.8         cachem_1.1.0       
+#> [46] ggforce_0.6.0       stringr_1.6.0       splines_4.6.2      
+#> [49] rxode2lincmt_0.1.0  vctrs_0.7.3         Matrix_1.7-6       
+#> [52] jsonlite_2.0.0      PreciseSums_0.7     hms_1.1.4          
+#> [55] systemfonts_1.3.4   tidyr_1.3.2         jquerylib_0.1.4    
+#> [58] rxode2ll_2.0.18     glue_1.8.1          pkgdown_2.2.1      
+#> [61] ggstats_0.14.0      codetools_0.2-20    stringi_1.8.9      
+#> [64] gtable_0.3.6        tibble_3.3.1        pillar_1.11.1      
+#> [67] clisymbols_1.2.0    htmltools_0.5.9     R6_2.6.1           
+#> [70] textshaping_1.1.0   evaluate_1.0.5      lattice_0.23-1     
+#> [73] readr_2.2.0         backports_1.5.1     vpc_1.2.4          
+#> [76] memoise_2.0.1       n1qn1_6.0.1-14      bslib_0.12.0       
+#> [79] Rcpp_1.1.2          nlme_3.1-171        checkmate_2.3.4    
+#> [82] mgcv_1.9-4          xfun_0.62           fs_2.1.0           
+#> [85] forcats_1.0.1       pkgconfig_2.0.3
 ```

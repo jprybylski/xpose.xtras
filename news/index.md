@@ -1,6 +1,18 @@
 # Changelog
 
+## xpose.xtras 0.2.3
+
+### Bug fixes
+
+- Fixed infinite recursion in tests that mock
+  [`utils::packageVersion()`](https://rdrr.io/r/utils/packageDescription.html),
+  which caused CRAN check errors.
+  ([\#93](https://github.com/jprybylski/xpose.xtras/issues/93), thanks
+  [@teunbrand](https://github.com/teunbrand))
+
 ## xpose.xtras 0.2.2
+
+CRAN release: 2026-09-01
 
 ### Documentation
 
