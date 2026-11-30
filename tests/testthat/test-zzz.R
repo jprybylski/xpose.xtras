@@ -94,9 +94,10 @@ test_that("has_conflicted() reflects whether the conflicted namespace is loaded"
 # reverted that fix, so there's no known-safe version to defer to
 # xpose::irep() for), so it's always listed regardless of xpose's version.
 test_that("active_bugfixes() always lists irep(), regardless of the installed xpose version", {
+  real_pv <- utils::packageVersion
   testthat::local_mocked_bindings(
     packageVersion = function(pkg, ...) {
-      if (identical(pkg, "xpose")) package_version("0.4.0") else utils::packageVersion(pkg, ...)
+      if (identical(pkg, "xpose")) package_version("0.4.0") else real_pv(pkg, ...)
     },
     .package = "utils"
   )
@@ -104,7 +105,7 @@ test_that("active_bugfixes() always lists irep(), regardless of the installed xp
 
   testthat::local_mocked_bindings(
     packageVersion = function(pkg, ...) {
-      if (identical(pkg, "xpose")) package_version("99.0.0") else utils::packageVersion(pkg, ...)
+      if (identical(pkg, "xpose")) package_version("99.0.0") else real_pv(pkg, ...)
     },
     .package = "utils"
   )

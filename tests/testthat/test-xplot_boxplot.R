@@ -159,8 +159,8 @@ test_that("xplot_boxplot", {
   # branch selection logic, not the resulting layer's outlier rendering.
   real_packageVersion <- utils::packageVersion
   testthat::local_mocked_bindings(
-    packageVersion = function(pkg) {
-      if (identical(pkg, "ggplot2")) package_version("3.5.0") else real_packageVersion(pkg)
+    packageVersion = function(pkg, ...) {
+      if (identical(pkg, "ggplot2")) package_version("3.5.0") else real_packageVersion(pkg, ...)
     },
     .package = "utils"
   )
