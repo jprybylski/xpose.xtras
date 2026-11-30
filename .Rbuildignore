@@ -27,3 +27,5 @@
 ^renv\.lock$
 ^VERSION$
 ^changelog\.md$
+^\.agents$
+^AGENTS\.md$

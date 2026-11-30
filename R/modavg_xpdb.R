@@ -145,20 +145,24 @@ modavg_xpdb <- function(
         ofv_col <- ofv_frk_cols[i]
         npars <- attr(stats::logLik(xpdb, .problem = prob), "df")
         xpdb_f <- xpdb_f %>%
-          `if`(
-            weight_type == "individual",
-            group_by_x(., across(any_of(id_col)), .problem = prob),
-            .
-          ) %>%
+          {
+            `if`(
+              weight_type == "individual",
+              group_by_x(., across(any_of(id_col)), .problem = prob),
+              .
+            )
+          } %>%
           mutate_x(
             !!new_col := sum(.data[[ofv_col]][!duplicated(.data[[id_col]])]) + 2 * .env$npars,
             .problem = prob
           ) %>%
-          `if`(
-            weight_type == "individual",
-            ungroup_x(., .problem = prob),
-            .
-          )
+          {
+            `if`(
+              weight_type == "individual",
+              ungroup_x(., .problem = prob),
+              .
+            )
+          }
       }
     }
   } else {
@@ -271,7 +275,7 @@ modavg_xpdb <- function(
         ))
     }
     df_new %>%
-      `if`(dplyr::is_grouped_df(.), dplyr::ungroup(.), .) %>%
+      {`if`(dplyr::is_grouped_df(.), dplyr::ungroup(.), .)} %>%
       dplyr::filter(model == 1) %>%
       dplyr::select({{ avg_cols }})
   }
@@ -281,7 +285,7 @@ modavg_xpdb <- function(
     # get data
     modav_dat <- xpose::get_data(xpdb_f, .problem = prob, quiet = TRUE) %>%
       # group as needed
-      `if`(weight_type == "individual", dplyr::group_by(., across(any_of(id_col))), .) %>%
+      {`if`(weight_type == "individual", dplyr::group_by(., across(any_of(id_col))), .)} %>%
       # get model averaged value
       mod_ave_fn()
 

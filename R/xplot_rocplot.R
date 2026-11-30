@@ -166,11 +166,13 @@ xplot_rocplot <- function(xpdb,
   }
   # For curves (and overall plot)
   data <- data %>%
-    `if`(
-      length(strata) > 0,
-      dplyr::group_by(., dplyr::across(dplyr::all_of(strata))),
-      .
-    ) %>%
+    {
+      `if`(
+        length(strata) > 0,
+        dplyr::group_by(., dplyr::across(dplyr::all_of(strata))),
+        .
+      )
+    } %>%
     add_columns() %>%
     # Add these back
     `attr<-`("problem", attr(data, "problem")) %>%
